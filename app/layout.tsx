@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { AppProvider } from '@/app/providers';
 import '@/app/styles/globals.css';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://horizon-fire.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://fireproject.vercel.app';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -15,11 +15,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: '호라이즌 파이어 — 내 자산 상위 몇 % · 지역별 은퇴 계산기',
+    default: '호라이즌 파이어 — 대한민국 직장인을 위한 은퇴 가능성 분석 플랫폼',
     template: '%s | 호라이즌 파이어',
   },
   description:
-    '내 나이·순자산 수저 등급(상위 %), 전국 17개 시도 은퇴 소요기간, 예적금 vs 미국주식 20년 백테스트, 연금저축·IRP·ISA 절세 복리까지 한눈에 계산해보세요.',
+    '은퇴 후 30~40년 자산 유지 확률(몬테카를로 시뮬레이션), 보수·중립·낙관 실질수익률 비교, 주담대·자녀 양육비·국민연금 현금흐름, 전국 17개 시도별 은퇴 비교까지 한눈에 분석하세요.',
   keywords: [
     '은퇴 계산기',
     '파이어족 계산기',

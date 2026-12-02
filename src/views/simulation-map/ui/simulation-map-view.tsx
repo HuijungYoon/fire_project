@@ -9,6 +9,7 @@ import { ReportCardShareModal, ShareSimulationButton } from '@/features/share-si
 import { formatKRW, formatKoreanCurrency } from '@/shared/lib';
 import { GeoArbitrageCard } from '@/widgets/geo-arbitrage-card';
 import { KoreaCartogramMap } from '@/widgets/korea-cartogram-map';
+import { RetirementSurvivalPanel } from '@/widgets/retirement-survival-panel';
 import { SimulationControlPanel } from '@/widgets/simulation-control-panel';
 import { SystemFooter } from '@/widgets/system-footer';
 import { TopNavigation } from '@/widgets/top-navigation';
@@ -95,6 +96,18 @@ export function SimulationMapView({
                   }
                 >
                   {grade.label}
+                </span>
+                <span
+                  className={
+                    simulation.monteCarlo.survivalProbability >= 85
+                      ? 'rounded-full bg-[#E7F3EE] border border-[#0D6E52]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#09523D] font-numeric'
+                      : simulation.monteCarlo.survivalProbability >= 70
+                        ? 'rounded-full bg-[#FDF3E3] border border-[#D9822B]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#9A5B13] font-numeric'
+                        : 'rounded-full bg-[#FDECEC] border border-[#D92D20]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#B42318] font-numeric'
+                  }
+                >
+                  {simulation.monteCarlo.retirementDurationYears}년 유지 확률{' '}
+                  {simulation.monteCarlo.survivalProbability.toFixed(0)}%
                 </span>
               </div>
 
@@ -246,7 +259,10 @@ export function SimulationMapView({
           </div>
         </section>
 
-        {/* 3. 자산 가속 액션 팁 & 리포트 내보내기 (여유 있는 전폭 섹션) */}
+        {/* 3. 은퇴 가능성 확률 시뮬레이션 · 은퇴 후 현금흐름 · 가족/연금 조건 · 지역 비교 */}
+        <RetirementSurvivalPanel simulation={simulation} />
+
+        {/* 4. 자산 가속 액션 팁 & 리포트 내보내기 (여유 있는 전폭 섹션) */}
         <section>
           <GeoArbitrageCard simulation={simulation} />
         </section>

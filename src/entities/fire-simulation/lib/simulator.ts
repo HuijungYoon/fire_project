@@ -13,6 +13,11 @@ import {
   runHistoricalBacktest,
 } from './backtester';
 import { runForwardWealthProjection } from './forward-projector';
+import {
+  getRecommendedSwrByDuration,
+  RETURN_SCENARIOS,
+  runFullMonteCarloAnalysis,
+} from './monte-carlo';
 import { analyzeWealthRank, buildActionableWealthTips } from './wealth-percentile';
 import type {
   AutoMacroIndicators,
@@ -45,16 +50,13 @@ export function deriveAutoMacroIndicators(
   const inflationRate = +Math.min(0.036, Math.max(0.018, rawInflation)).toFixed(3);
 
   const age = portfolio.advanced.currentAge;
-  let activeSwr = macro.defaultSwr;
-  if (age >= 50) {
-    activeSwr = 0.04;
-  } else if (age >= 45) {
-    activeSwr = 0.039;
-  } else if (age < 30) {
-    activeSwr = 0.037;
-  }
+  const targetLifespan = Math.min(100, Math.max(age + 15, portfolio.advanced.targetLifespan));
+  // 은퇴 시점을 대략 10년 뒤로 1차 추정한 뒤 기대수명 기반 적정 안전인출률(SWR) 산출
+  const approxRetireDuration = Math.max(15, targetLifespan - Math.min(65, age + 10));
+  const { swr: activeSwr, rationale: swrRationale } =
+    getRecommendedSwrByDuration(approxRetireDuration);
 
-  const expectedNominalReturn = computeExpectedNominalReturnFromWeights(
+  const strategyNominalReturn = computeExpectedNominalReturnFromWeights(
     portfolio.investmentStrategy,
     portfolio.customAllocation
   );
@@ -66,8 +68,18 @@ export function deriveAutoMacroIndicators(
       : macro.isaAnnualAlpha
     : 0;
 
-  const effectiveAnnualRealReturn =
-    (1 + expectedNominalReturn + taxAlpha) / (1 + inflationRate) - 1;
+  let expectedNominalReturn: number;
+  let effectiveAnnualRealReturn: number;
+
+  if (portfolio.advanced.returnScenario !== 'strategy') {
+    const scen = RETURN_SCENARIOS[portfolio.advanced.returnScenario];
+    effectiveAnnualRealReturn = scen.realReturn;
+    expectedNominalReturn = +((1 + scen.realReturn) * (1 + inflationRate) - 1).toFixed(4);
+  } else {
+    expectedNominalReturn = strategyNominalReturn;
+    effectiveAnnualRealReturn =
+      (1 + expectedNominalReturn + taxAlpha) / (1 + inflationRate) - 1;
+  }
 
   const depositNetNominal =
     STRATEGY_PRESETS.deposit.expectedNominalReturn *
@@ -81,9 +93,13 @@ export function deriveAutoMacroIndicators(
     Math.max(1_800_000, portfolio.monthlyTargetExpense + portfolio.monthlySavings)
   );
   const coupleBonusFactor = isMultiAdult ? 1.25 : 1;
-  const estimatedMonthlyNationalPension = portfolio.advanced.useNationalPension
+  const autoNationalPension = portfolio.advanced.useNationalPension
     ? Math.round((impliedMonthlyIncome * 0.165 * coupleBonusFactor) / 10_000) * 10_000
     : 0;
+  const estimatedMonthlyNationalPension =
+    portfolio.advanced.customNationalPension !== null
+      ? Math.max(0, portfolio.advanced.customNationalPension)
+      : autoNationalPension;
 
   return {
     inflationRate,
@@ -91,6 +107,7 @@ export function deriveAutoMacroIndicators(
     effectiveAnnualRealReturn,
     depositAnnualRealReturn,
     activeSwr,
+    swrRationale,
     estimatedMonthlyNationalPension,
   };
 }
@@ -368,6 +385,30 @@ export function calculateFireSimulation(
 
   const forwardProjection = runForwardWealthProjection(portfolio, autoMacro.inflationRate);
 
+  const monteCarlo = runFullMonteCarloAnalysis({
+    portfolio,
+    inflationRate: autoMacro.inflationRate,
+    activeRealReturn: effectiveAnnualRealReturn,
+    activeSwr,
+    effectiveMonthlySavings,
+    yearsToFire,
+    estimatedMonthlyNationalPension: autoMacro.estimatedMonthlyNationalPension,
+    simulateYearsForScenario: (realRet, swr) => {
+      const mRet = Math.pow(1 + realRet, 1 / 12) - 1;
+      const corp = (portfolio.monthlyTargetExpense * 12) / swr;
+      const months = simulateMonthsToTarget(
+        portfolio.currentNetWorth,
+        corp,
+        effectiveMonthlySavings,
+        mRet
+      );
+      return {
+        yearsToFire: +(months / 12).toFixed(1),
+        targetCorpus: corp,
+      };
+    },
+  });
+
   // 10년 고정 기준 절세계좌 풀가동 보너스 산출 (액션 플랜 코칭용)
   const tenYrFullTaxProjection = runForwardWealthProjection(
     {
@@ -420,6 +461,7 @@ export function calculateFireSimulation(
     arbitrage,
     backtest,
     forwardProjection,
+    monteCarlo,
     wealthRank,
     wealthTips,
     yearlyProjections,

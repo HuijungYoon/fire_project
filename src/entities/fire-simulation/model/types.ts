@@ -1,14 +1,16 @@
 import type { RegionId, RegionProfile } from '@/entities/region';
 import type { BacktestSummaryMetrics } from '../lib/backtester';
 import type { ForwardProjectionSummary } from '../lib/forward-projector';
+import type { MonteCarloSurvivalResult } from '../lib/monte-carlo';
 import type { ActionableWealthTip, WealthRankAnalysis } from '../lib/wealth-percentile';
 
 export interface AutoMacroIndicators {
   inflationRate: number; // KOSIS 기준물가 + 선택 지역 CPI 압력 자동 산출
-  expectedNominalReturn: number; // 선택한 투자 전략 기반 기대수익률
-  effectiveAnnualRealReturn: number; // 인플레이션 차감 및 ISA 절세 반영 실질 연수익률
+  expectedNominalReturn: number; // 선택한 투자 전략·시나리오 기반 명목 기대수익률
+  effectiveAnnualRealReturn: number; // 인플레이션·세금 반영 실질 연수익률
   depositAnnualRealReturn: number; // 비교용 예·적금 100% 실질 연수익률
-  activeSwr: number; // 현재 연령(은퇴 예상 기간) 기반 자동 안전인출률
+  activeSwr: number; // 기대수명(은퇴 유지 기간) 기반 안전인출률
+  swrRationale: string; // 안전인출률 산출 근거
   estimatedMonthlyNationalPension: number; // 추정 소득 기반 65세 국민연금 월 수령액(현재가치)
 }
 
@@ -70,6 +72,7 @@ export interface FireSimulationResult {
   arbitrage: GeoArbitrageSummary;
   backtest: BacktestSummaryMetrics;
   forwardProjection: ForwardProjectionSummary;
+  monteCarlo: MonteCarloSurvivalResult;
   wealthRank: WealthRankAnalysis;
   wealthTips: ActionableWealthTip[];
   yearlyProjections: YearlyProjectionRow[];

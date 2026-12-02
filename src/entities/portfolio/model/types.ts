@@ -10,6 +10,10 @@ export type StrategyPresetId =
   | 'dividend'
   | 'custom';
 
+export type ReturnScenarioId = 'conservative' | 'moderate' | 'optimistic' | 'strategy';
+
+export type HousingStatus = 'own_paid' | 'mortgage' | 'rent';
+
 export type BacktestHorizonYears = 5 | 10 | 15 | 20;
 
 export interface AssetAllocationWeights {
@@ -21,6 +25,16 @@ export interface AssetAllocationWeights {
 
 export interface PersonalAssumptions {
   currentAge: number;
+  targetLifespan: number; // 기대수명 (은퇴 유지 기간 산출 기준, 기본 90세)
+  returnScenario: ReturnScenarioId; // 보수적(실질 3%) / 중립적(실질 5%) / 낙관적(실질 8%) / 전략기반
+  housingStatus: HousingStatus; // 주거 형태 (자가 무대출 / 주담대 / 전월세)
+  monthlyMortgagePayment: number; // 월 주택담보대출 원리금
+  mortgageRemainingYears: number; // 주담대 잔여 기간 (년)
+  monthlyChildExpense: number; // 월 자녀 양육·교육비
+  childExpenseRemainingYears: number; // 자녀 양육비 잔여 기간 (년)
+  monthlyPrivatePension: number; // 퇴직연금·개인연금 예상 월 수령액 (55세~75세)
+  customNationalPension: number | null; // 국민연금 직접 입력값 (null이면 소득 기반 자동 추정)
+  postRetirementMedicalMonthly: number; // 65세 이후 월 추가 의료·간병 예비비
   usePensionSavings: boolean; // 연금저축 (연 최대 600만원 세액공제)
   useIrp: boolean; // 개인형 퇴직연금 IRP (연금저축 합산 연 최대 900만원 세액공제)
   usePensionTaxCredit: boolean; // 하위 호환 요약 플래그
@@ -46,6 +60,16 @@ export interface PortfolioValues {
 
 export const DEFAULT_PERSONAL_ASSUMPTIONS: PersonalAssumptions = {
   currentAge: 35,
+  targetLifespan: 90,
+  returnScenario: 'moderate',
+  housingStatus: 'rent',
+  monthlyMortgagePayment: 0,
+  mortgageRemainingYears: 20,
+  monthlyChildExpense: 0,
+  childExpenseRemainingYears: 12,
+  monthlyPrivatePension: 450_000,
+  customNationalPension: null,
+  postRetirementMedicalMonthly: 250_000,
   usePensionSavings: true,
   useIrp: true,
   usePensionTaxCredit: true,

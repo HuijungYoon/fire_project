@@ -11,6 +11,7 @@ import {
   type BacktestHorizonYears,
   type PersonalAssumptions,
   type PortfolioValues,
+  type ReturnScenarioId,
   type StrategyPresetId,
 } from './types';
 
@@ -22,6 +23,12 @@ const VALID_STRATEGIES: StrategyPresetId[] = [
   'nasdaq100',
   'dividend',
   'custom',
+];
+const VALID_RETURN_SCENARIOS: ReturnScenarioId[] = [
+  'conservative',
+  'moderate',
+  'optimistic',
+  'strategy',
 ];
 
 interface PortfolioStore extends PortfolioValues {
@@ -76,7 +83,17 @@ export const usePortfolioStore = create<PortfolioStore>()(
         ),
 
       setInvestmentStrategy: (investmentStrategy) =>
-        set({ investmentStrategy }, false, 'portfolio/setInvestmentStrategy'),
+        set(
+          (state) => ({
+            investmentStrategy,
+            advanced: {
+              ...state.advanced,
+              returnScenario: 'strategy',
+            },
+          }),
+          false,
+          'portfolio/setInvestmentStrategy'
+        ),
 
       setCustomAllocationField: (key, value) =>
         set(
@@ -153,11 +170,13 @@ export const usePortfolioStore = create<PortfolioStore>()(
                     : null;
 
             const rawStrat = params.get('strat') as StrategyPresetId | null;
+            const rawScen = params.get('scen') as ReturnScenarioId | null;
             const nw = Number(params.get('nw'));
             const exp = Number(params.get('exp'));
             const sav = Number(params.get('sav'));
             const age = Number(params.get('age'));
             const py = Number(params.get('py'));
+            const life = Number(params.get('life'));
 
             return {
               ...state,
@@ -175,6 +194,12 @@ export const usePortfolioStore = create<PortfolioStore>()(
               advanced: {
                 ...state.advanced,
                 ...(!Number.isNaN(age) && params.has('age') ? { currentAge: age } : {}),
+                ...(!Number.isNaN(life) && params.has('life')
+                  ? { targetLifespan: Math.min(100, Math.max(75, life)) }
+                  : {}),
+                ...(rawScen && VALID_RETURN_SCENARIOS.includes(rawScen)
+                  ? { returnScenario: rawScen }
+                  : {}),
               },
             };
           },
@@ -226,10 +251,12 @@ export function serializePortfolioToQuery(values: PortfolioValues): string {
   params.set('region', values.selectedRegionId);
   params.set('hh', values.householdSize);
   params.set('strat', values.investmentStrategy);
+  params.set('scen', values.advanced.returnScenario);
   params.set('nw', String(values.currentNetWorth));
   params.set('exp', String(values.monthlyTargetExpense));
   params.set('sav', String(values.monthlySavings));
   params.set('py', String(values.projectionHorizonYears));
   params.set('age', String(values.advanced.currentAge));
+  params.set('life', String(values.advanced.targetLifespan));
   return params.toString();
 }
