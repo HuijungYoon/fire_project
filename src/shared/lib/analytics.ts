@@ -23,22 +23,9 @@ export function trackEvent(
   if (typeof window === 'undefined') return;
 
   try {
-    // 1. Google Analytics 4 (NEXT_PUBLIC_GA_ID 설정 시 자동 전송)
+    // Google Analytics 4 (NEXT_PUBLIC_GA_ID 설정 시 자동 전송, 기본 트래픽은 Vercel Analytics가 수집)
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, params);
-    }
-
-    // 2. 자체 경량 비콘 수집기 (/api/analytics) — 페이지 이동이나 UI를 절대 블로킹하지 않음
-    const payload = JSON.stringify({
-      event: name,
-      params,
-      path: window.location.pathname,
-      ts: Date.now(),
-    });
-
-    if (typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([payload], { type: 'application/json' });
-      navigator.sendBeacon('/api/analytics', blob);
     }
   } catch {
     // 분석 이벤트 실패가 서비스 동작에 영향을 주지 않도록 무시
