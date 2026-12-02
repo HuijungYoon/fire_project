@@ -5,8 +5,7 @@ import '@/app/styles/globals.css';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://fireproject.vercel.app';
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-const NAVER_VERIFICATION =
-  process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION || '457d3a51d5a429c4ebf7f17e098cfc8d2a865138';
+const NAVER_VERIFICATION = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
 
 export const viewport: Viewport = {
   width: 'device-width',
