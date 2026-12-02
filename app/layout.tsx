@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { AppProvider } from '@/app/providers';
 import '@/app/styles/globals.css';
 
@@ -64,6 +65,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppProvider>{children}</AppProvider>
+        <Analytics />
       </body>
     </html>
   );
