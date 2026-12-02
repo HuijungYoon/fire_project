@@ -313,7 +313,7 @@ export function ReportCardShareModal({
     ctx.textAlign = 'right';
     ctx.fillStyle = '#4A4D55';
     ctx.font = `700 20px ${FONT_STACK}`;
-    ctx.fillText('horizon-fire.vercel.app', right, footerY);
+    ctx.fillText('fireproject.vercel.app', right, footerY);
     ctx.textAlign = 'left';
   }, [
     ageGroupLabel,

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { REGIONS_DATASET } from '@/entities/region';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://horizon-fire.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://fireproject.vercel.app';
 const AGE_GROUP_SLUGS = ['20s', '30s', '40s', '50s', '60s'] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

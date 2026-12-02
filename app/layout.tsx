@@ -4,6 +4,8 @@ import { AppProvider } from '@/app/providers';
 import '@/app/styles/globals.css';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://fireproject.vercel.app';
+const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const NAVER_VERIFICATION = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -45,6 +47,12 @@ export const metadata: Metadata = {
     title: '내 순자산은 상위 몇 %일까? — 호라이즌 파이어',
     description:
       '수저 등급 진단 · 17개 시도 은퇴 시점 · 미국주식 백테스트 · 연금저축/IRP/ISA 복리 계산기',
+  },
+  verification: {
+    ...(GOOGLE_VERIFICATION ? { google: GOOGLE_VERIFICATION } : {}),
+    ...(NAVER_VERIFICATION
+      ? { other: { 'naver-site-verification': NAVER_VERIFICATION } }
+      : {}),
   },
 };
 
