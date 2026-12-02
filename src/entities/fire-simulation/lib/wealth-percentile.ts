@@ -69,7 +69,7 @@ export const SPOON_TIERS: Record<SpoonTierId, SpoonTierInfo> = {
     name: '은수저',
     badgeBg: '#F1F5F9',
     badgeText: '#334155',
-    accentColor: '#009966',
+    accentColor: '#0D6E52',
     description: '평균을 훌쩍 앞서는 안정적인 중상위 자산 계층',
   },
   bronze: {
@@ -83,9 +83,9 @@ export const SPOON_TIERS: Record<SpoonTierId, SpoonTierInfo> = {
   seed: {
     id: 'seed',
     name: '씨앗수저',
-    badgeBg: '#E8F7F1',
-    badgeText: '#007A52',
-    accentColor: '#009966',
+    badgeBg: '#E7F3EE',
+    badgeText: '#09523D',
+    accentColor: '#0D6E52',
     description: '종잣돈 스노우볼을 막 굴리기 시작한 성장 단계',
   },
 };

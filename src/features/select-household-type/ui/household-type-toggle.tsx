@@ -35,11 +35,11 @@ export function HouseholdTypeToggle() {
     <Select value={householdSize} onValueChange={handleValueChange}>
       <SelectTrigger
         aria-label="가구원 수 선택"
-        className="h-9 rounded-[10px] border-[#E5E8EB] bg-white px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-semibold text-[#191F28] shadow-none hover:bg-[#F9FAFB]"
+        className="h-9 rounded-[10px] border-[#E6E3DC] bg-white px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-semibold text-[#141518] shadow-none hover:bg-[#FAF9F6]"
       >
         <SelectValue placeholder="가구원 수" />
       </SelectTrigger>
-      <SelectContent className="rounded-xl border-[#E5E8EB] shadow-lg">
+      <SelectContent className="rounded-xl border-[#E6E3DC] shadow-lg">
         {HOUSEHOLD_SIZE_OPTIONS.map((opt) => (
           <SelectItem key={opt.value} value={opt.value} className="text-[13px] py-2">
             {opt.label}

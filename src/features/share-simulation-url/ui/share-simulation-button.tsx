@@ -33,9 +33,9 @@ export function ShareSimulationButton() {
     <button
       type="button"
       onClick={handleShare}
-      className="h-9 inline-flex items-center gap-1.5 rounded-[10px] bg-[#F2F4F6] hover:bg-[#E5E8EB] px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-semibold text-[#333D4B] transition-colors cursor-pointer"
+      className="h-9 inline-flex items-center gap-1.5 rounded-[10px] bg-[#F2EFE9] hover:bg-[#E6E3DC] px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-semibold text-[#2B2D33] transition-colors cursor-pointer"
     >
-      <Link2 className="size-3.5 text-[#4E5968]" />
+      <Link2 className="size-3.5 text-[#4A4D55]" />
       <span className="hidden xs:inline sm:inline">조건 공유</span>
       <span className="inline sm:hidden">공유</span>
     </button>

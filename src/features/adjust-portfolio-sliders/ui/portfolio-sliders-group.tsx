@@ -59,16 +59,16 @@ export function PortfolioSlidersGroup({
   };
 
   return (
-    <div className="divide-y divide-[#F2F4F6] border-t border-[#F2F4F6]">
+    <div className="divide-y divide-[#F2EFE9] border-t border-[#F2EFE9]">
       {/* 1. 현재 투자 순자산 */}
       <div className="py-2">
         <div className="flex items-center justify-between gap-2 mb-0.5">
           <div className="flex items-center gap-2">
-            <span className="text-[12.5px] font-medium text-[#4E5968]">현재 순자산</span>
+            <span className="text-[12.5px] font-medium text-[#4A4D55]">현재 순자산</span>
             <button
               type="button"
               onClick={resetPortfolio}
-              className="text-[10.5px] text-[#8B95A1] hover:text-[#333D4B] underline cursor-pointer"
+              className="text-[10.5px] text-[#8A8D93] hover:text-[#2B2D33] underline cursor-pointer"
             >
               초기화
             </button>
@@ -88,19 +88,19 @@ export function PortfolioSlidersGroup({
                   if (e.key === 'Escape') setIsEditingNetWorth(false);
                 }}
                 autoFocus
-                className="w-24 h-6 rounded border border-[#009966] bg-white px-1.5 text-right text-[13px] font-bold text-[#191F28] font-numeric outline-none"
+                className="w-24 h-6 rounded border border-[#0D6E52] bg-white px-1.5 text-right text-[13px] font-bold text-[#141518] font-numeric outline-none"
               />
-              <span className="text-[11px] font-semibold text-[#4E5968]">만원</span>
+              <span className="text-[11px] font-semibold text-[#4A4D55]">만원</span>
             </div>
           ) : (
             <button
               type="button"
               onClick={startDirectNetWorthEdit}
-              className="inline-flex items-center gap-1 text-[14.5px] font-bold text-[#191F28] hover:text-[#009966] transition-colors font-numeric cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14.5px] font-bold text-[#141518] hover:text-[#0D6E52] transition-colors font-numeric cursor-pointer"
               title="클릭하여 만원 단위 직접 입력"
             >
               <span>{formatKoreanCurrency(currentNetWorth)}</span>
-              <Pencil className="size-3 text-[#8B95A1]" />
+              <Pencil className="size-3 text-[#8A8D93]" />
             </button>
           )}
         </div>
@@ -116,26 +116,26 @@ export function PortfolioSlidersGroup({
         />
 
         <div className="mt-0.5 flex items-center justify-between gap-1">
-          <span className="text-[10.5px] text-[#8B95A1] font-numeric">0원 ~ 50억+</span>
+          <span className="text-[10.5px] text-[#8A8D93] font-numeric">0원 ~ 50억+</span>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => stepNetWorth(-50_000_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               -5천만
             </button>
             <button
               type="button"
               onClick={() => stepNetWorth(100_000_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               +1억
             </button>
             <button
               type="button"
               onClick={() => stepNetWorth(500_000_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               +5억
             </button>
@@ -146,8 +146,8 @@ export function PortfolioSlidersGroup({
       {/* 2. 월 목표 생활비 */}
       <div className="py-2">
         <div className="flex items-baseline justify-between gap-2 mb-0.5">
-          <span className="text-[12.5px] font-medium text-[#4E5968]">희망 월 생활비</span>
-          <span className="text-[14.5px] font-bold text-[#191F28] font-numeric">
+          <span className="text-[12.5px] font-medium text-[#4A4D55]">희망 월 생활비</span>
+          <span className="text-[14.5px] font-bold text-[#141518] font-numeric">
             월 {formatKoreanCurrency(monthlyTargetExpense)}
           </span>
         </div>
@@ -164,7 +164,7 @@ export function PortfolioSlidersGroup({
           <button
             type="button"
             onClick={() => setMonthlyTargetExpense(regionBaselineLivingCost)}
-            className="text-[10.5px] font-medium text-[#009966] hover:underline cursor-pointer font-numeric truncate"
+            className="text-[10.5px] font-medium text-[#0D6E52] hover:underline cursor-pointer font-numeric truncate"
           >
             지역 평균({householdLabel}) 월 {formatKoreanCurrency(regionBaselineLivingCost)} 맞추기
           </button>
@@ -172,14 +172,14 @@ export function PortfolioSlidersGroup({
             <button
               type="button"
               onClick={() => stepExpense(-100_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               -10만
             </button>
             <button
               type="button"
               onClick={() => stepExpense(100_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               +10만
             </button>
@@ -191,12 +191,12 @@ export function PortfolioSlidersGroup({
       <div className="pt-2">
         <div className="flex items-baseline justify-between gap-2 mb-0.5">
           <div className="flex items-center gap-1.5">
-            <span className="text-[12.5px] font-medium text-[#4E5968]">월 저축 · 투자액</span>
-            <span className="rounded bg-[#E8F7F1] px-1.5 py-0.5 text-[10px] font-semibold text-[#007A52] font-numeric">
+            <span className="text-[12.5px] font-medium text-[#4A4D55]">월 저축 · 투자액</span>
+            <span className="rounded bg-[#E7F3EE] px-1.5 py-0.5 text-[10px] font-semibold text-[#09523D] font-numeric">
               저축률 {savingsRatePercent.toFixed(0)}%
             </span>
           </div>
-          <span className="text-[14.5px] font-bold text-[#191F28] font-numeric">
+          <span className="text-[14.5px] font-bold text-[#141518] font-numeric">
             월 {formatKoreanCurrency(monthlySavings)}
           </span>
         </div>
@@ -210,19 +210,19 @@ export function PortfolioSlidersGroup({
           className="py-1.5"
         />
         <div className="mt-0.5 flex items-center justify-between">
-          <span className="text-[10.5px] text-[#8B95A1] font-numeric">0원 ~ 1,500만원</span>
+          <span className="text-[10.5px] text-[#8A8D93] font-numeric">0원 ~ 1,500만원</span>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => stepSavings(-100_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               -10만
             </button>
             <button
               type="button"
               onClick={() => stepSavings(100_000)}
-              className="rounded bg-[#F2F4F6] hover:bg-[#E5E8EB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4E5968] cursor-pointer"
+              className="rounded bg-[#F2EFE9] hover:bg-[#E6E3DC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#4A4D55] cursor-pointer"
             >
               +10만
             </button>

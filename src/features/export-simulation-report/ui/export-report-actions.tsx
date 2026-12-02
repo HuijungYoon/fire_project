@@ -43,7 +43,7 @@ export function ExportReportActions({ simulation }: ExportReportActionsProps) {
   };
 
   return (
-    <div className="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11.5px] text-[#8B95A1]">
+    <div className="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11.5px] text-[#8A8D93]">
       <button
         type="button"
         onClick={handleDownloadCsv}

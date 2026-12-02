@@ -104,27 +104,61 @@ export function GeoArbitrageCard({ simulation }: GeoArbitrageCardProps) {
   };
 
   return (
-    <div className="shrink-0 rounded-[18px] bg-[#191F28] text-white p-3.5 space-y-2.5 shadow-xs print-break-inside-avoid">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[13.5px] font-bold tracking-[-0.02em] text-white">
-          이렇게 바꾸면 돈을 더 모아요
-        </h3>
-        <span className="text-[10.5px] text-[#8B95A1] font-numeric">향후 10년 기준</span>
+    <div className="rounded-2xl bg-[#17191C] text-white p-5 sm:p-6 space-y-4 border border-white/[0.06] shadow-[0_2px_10px_rgba(20,21,24,0.08)] print-break-inside-avoid">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span className="text-[11.5px] font-medium text-[#9A9DA3]">
+            향후 10년 자산 가속 시나리오
+          </span>
+          <h2 className="text-[17px] sm:text-[18px] font-bold tracking-[-0.025em] text-white mt-0.5">
+            이렇게 바꾸면 돈을 더 모아요
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-2 no-print">
+          <Link
+            href="/projection"
+            className="h-9 rounded-xl bg-[#0D6E52] hover:bg-[#0A5841] text-white px-3.5 text-[12.5px] font-semibold inline-flex items-center gap-1 transition-colors"
+          >
+            <span>미래 자산 · IRP/ISA 상세 보기</span>
+            <ChevronRight className="size-3.5" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleDownloadCsv}
+            className="h-9 rounded-xl bg-white/10 hover:bg-white/16 px-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#D5D1C8] transition-colors cursor-pointer"
+            title="엑셀(CSV) 저장"
+          >
+            <Download className="size-3.5" />
+            <span className="hidden sm:inline">CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="h-9 rounded-xl bg-white/10 hover:bg-white/16 px-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#D5D1C8] transition-colors cursor-pointer"
+            title="리포트 인쇄"
+          >
+            <Printer className="size-3.5" />
+            <span className="hidden sm:inline">인쇄</span>
+          </button>
+        </div>
       </div>
 
-      {/* 자그맣고 알찬 1줄형 액션 리스트 */}
-      <div className="space-y-1.5">
+      {/* 여유 있는 3단 액션 카드 */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {tips.map((tip) => (
           <div
             key={tip.id}
-            className="rounded-[10px] bg-white/[0.06] border border-white/[0.07] px-2.5 py-2 flex items-center justify-between gap-2"
+            className="rounded-xl bg-white/[0.05] border border-white/[0.08] p-3.5 flex flex-col justify-between gap-3"
           >
-            <span className="text-[11.5px] font-medium text-[#E5E8EB] truncate min-w-0">
+            <span className="text-[13px] font-medium text-[#EAE8E3] leading-snug">
               {tip.title}
             </span>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[11.5px] font-bold text-[#34D399] font-numeric">
+            <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.07]">
+              <span className="text-[14px] font-bold text-[#58C49B] font-numeric">
                 +{formatKoreanCurrency(tip.gainAmount10Yr)}
               </span>
               <button
@@ -132,53 +166,22 @@ export function GeoArbitrageCard({ simulation }: GeoArbitrageCardProps) {
                 onClick={() => handleTipAction(tip)}
                 className={
                   tip.isAlreadyApplied
-                    ? 'inline-flex items-center gap-0.5 rounded bg-[#009966]/25 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#5EEAD4] hover:bg-[#009966]/35 cursor-pointer no-print'
-                    : 'rounded bg-white/15 hover:bg-white/25 px-1.5 py-0.5 text-[10.5px] font-semibold text-white transition-colors cursor-pointer no-print'
+                    ? 'inline-flex items-center gap-1 rounded-lg bg-[#0D6E52]/35 px-2.5 py-1 text-[11.5px] font-semibold text-[#8AD9B8] hover:bg-[#0D6E52]/45 cursor-pointer no-print'
+                    : 'rounded-lg bg-white/12 hover:bg-white/20 px-2.5 py-1 text-[11.5px] font-semibold text-white transition-colors cursor-pointer no-print'
                 }
               >
                 {tip.isAlreadyApplied ? (
                   <>
-                    <Check className="size-2.5" />
+                    <Check className="size-3" />
                     <span>적용중</span>
                   </>
                 ) : (
-                  <span>적용</span>
+                  <span>바로 적용</span>
                 )}
               </button>
             </div>
           </div>
         ))}
-      </div>
-
-      {/* 하단 슬림 액션 한 줄 */}
-      <div className="flex items-center gap-1.5 pt-0.5 no-print">
-        <Link
-          href="/projection"
-          className="flex-1 h-8 rounded-[9px] bg-[#009966] hover:bg-[#008558] text-white text-[12px] font-semibold inline-flex items-center justify-center gap-0.5 transition-colors"
-        >
-          <span>미래 자산 · IRP/ISA 계산기</span>
-          <ChevronRight className="size-3.5" />
-        </Link>
-
-        <button
-          type="button"
-          onClick={handleDownloadCsv}
-          className="h-8 rounded-[9px] bg-white/10 hover:bg-white/16 px-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#D1D6DB] transition-colors cursor-pointer"
-          title="엑셀(CSV) 저장"
-        >
-          <Download className="size-3" />
-          <span>CSV</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="h-8 rounded-[9px] bg-white/10 hover:bg-white/16 px-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#D1D6DB] transition-colors cursor-pointer"
-          title="리포트 인쇄"
-        >
-          <Printer className="size-3" />
-          <span>인쇄</span>
-        </button>
       </div>
     </div>
   );

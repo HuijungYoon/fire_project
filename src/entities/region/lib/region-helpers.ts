@@ -83,25 +83,25 @@ export function getRegionPolygonFill(
   layerMode: MapLayerMode
 ): string {
   if (layerMode === 'medical_infra') {
-    if (region.medicalInfraScore >= 90) return '#8CE0C2';
-    if (region.medicalInfraScore >= 82) return '#B8EBD7';
-    if (region.medicalInfraScore >= 77) return '#D8F3E8';
-    return '#F3E8D2';
+    if (region.medicalInfraScore >= 90) return '#7BC4A4';
+    if (region.medicalInfraScore >= 82) return '#A9DAC3';
+    if (region.medicalInfraScore >= 77) return '#D4EBE0';
+    return '#EAE1CE';
   }
 
   if (layerMode === 'tax_benefit') {
-    if (region.taxBenefitScore >= 90) return '#8CE0C2';
-    if (region.taxBenefitScore >= 80) return '#B8EBD7';
-    if (region.taxBenefitScore >= 60) return '#EFE9D8';
-    return '#F5DCC8';
+    if (region.taxBenefitScore >= 90) return '#7BC4A4';
+    if (region.taxBenefitScore >= 80) return '#A9DAC3';
+    if (region.taxBenefitScore >= 60) return '#EBE2CE';
+    return '#E5C6A8';
   }
 
-  // 기본: 차분하고 정돈된 코로플레스 톤 (원색 형광 배제)
-  if (yearsToFireInRegion < 6.2) return '#9BE4C8';
-  if (yearsToFireInRegion < 7.2) return '#C5EFE0';
-  if (yearsToFireInRegion < 8.2) return '#F7E3C6';
-  if (yearsToFireInRegion < 9.2) return '#F7CCB0';
-  return '#F4B393';
+  // 기본: 에디토리얼 카토그래피 톤 (보태니컬 세이지 -> 웜 파치먼트 -> 테라코타)
+  if (yearsToFireInRegion < 6.2) return '#7BC4A4';
+  if (yearsToFireInRegion < 7.2) return '#AEDAC5';
+  if (yearsToFireInRegion < 8.2) return '#EDE2C8';
+  if (yearsToFireInRegion < 9.2) return '#E5C39C';
+  return '#D99E7B';
 }
 
 export function getRegionGradeBadge(yearsToFire: number): {

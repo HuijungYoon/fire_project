@@ -84,7 +84,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
   };
 
   return (
-    <section className="relative flex flex-col justify-between h-full min-h-[540px] lg:min-h-0 rounded-[20px] border border-[#E5E8EB] map-canvas-surface overflow-hidden p-3.5 sm:p-4">
+    <section className="relative flex flex-col justify-between h-full min-h-[540px] lg:min-h-0 rounded-2xl border border-[#E6E3DC] map-canvas-surface overflow-hidden p-4 sm:p-5">
       {/* 상단 좌측 검색 및 레이어 컨트롤 */}
       <div
         className={
@@ -107,8 +107,8 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                 onClick={() => handlePolygonClick(snap.region.id)}
                 className={
                   active
-                    ? 'shrink-0 rounded-full bg-[#191F28] text-white px-2.5 py-1 text-[11.5px] font-semibold font-numeric cursor-pointer'
-                    : 'shrink-0 rounded-full bg-white border border-[#D1D6DB]/80 text-[#4E5968] px-2.5 py-1 text-[11.5px] font-medium font-numeric cursor-pointer'
+                    ? 'shrink-0 rounded-full bg-[#141518] text-white px-2.5 py-1 text-[11.5px] font-semibold font-numeric cursor-pointer'
+                    : 'shrink-0 rounded-full bg-white border border-[#D5D1C8]/80 text-[#4A4D55] px-2.5 py-1 text-[11.5px] font-medium font-numeric cursor-pointer'
                 }
               >
                 {snap.region.shortName} {snap.yearsToFire.toFixed(1)}년
@@ -134,7 +134,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
           <button
             type="button"
             onClick={() => setFloatingCardOpen(true)}
-            className="h-8 inline-flex items-center gap-1.5 rounded-[10px] bg-white border border-[#D1D6DB]/80 px-3 text-[11.5px] font-semibold text-[#333D4B] shadow-[0_2px_6px_rgba(0,0,0,0.04)] hover:bg-[#F9FAFB] transition-colors cursor-pointer no-print"
+            className="h-8 inline-flex items-center gap-1.5 rounded-[10px] bg-white border border-[#D5D1C8]/80 px-3 text-[11.5px] font-semibold text-[#2B2D33] shadow-[0_2px_6px_rgba(0,0,0,0.04)] hover:bg-[#FAF9F6] transition-colors cursor-pointer no-print"
           >
             <span>{simulation.selectedRegion.shortName} 요약 카드</span>
           </button>
@@ -186,7 +186,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
           <g className="pointer-events-none">
             <circle cx="416" cy="218" r="2.6" fill="#B0BAC5" />
             <circle cx="425" cy="222" r="1.5" fill="#B0BAC5" />
-            <text x="411" y="233" className="fill-[#8B95A1] text-[7.5px] font-medium">
+            <text x="411" y="233" className="fill-[#8A8D93] text-[7.5px] font-medium">
               울릉·독도
             </text>
           </g>
@@ -204,7 +204,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                   key={region.id}
                   points={region.polygonPoints}
                   fill={fill}
-                  stroke={isSelected ? '#191F28' : '#FFFFFF'}
+                  stroke={isSelected ? '#141518' : '#FFFFFF'}
                   strokeWidth={isSelected ? 2 : 1.4}
                   strokeLinejoin="round"
                   onClick={(e) => {
@@ -255,12 +255,12 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                   width={pillWidth}
                   height={pillHeight}
                   rx={6}
-                  fill={isSelected ? '#191F28' : '#FFFFFF'}
-                  stroke={isSelected ? '#191F28' : '#D1D6DB'}
+                  fill={isSelected ? '#141518' : '#FFFFFF'}
+                  stroke={isSelected ? '#141518' : '#D5D1C8'}
                   strokeWidth={0.8}
                 />
                 {isSelected && (
-                  <polygon points="-3.5,10 3.5,10 0,14" fill="#191F28" />
+                  <polygon points="-3.5,10 3.5,10 0,14" fill="#141518" />
                 )}
                 <text
                   x={0}
@@ -271,7 +271,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                   className="pointer-events-none font-numeric"
                 >
                   <tspan
-                    fill={isSelected ? '#FFFFFF' : '#333D4B'}
+                    fill={isSelected ? '#FFFFFF' : '#2B2D33'}
                     fontWeight={700}
                   >
                     {region.shortName}
@@ -280,12 +280,12 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                     dx="2.5"
                     fill={
                       isSelected
-                        ? '#5EEAD4'
+                        ? '#8AD9B8'
                         : regYears <= 6.5 && mapLayer === 'living_cost'
-                          ? '#008A5C'
+                          ? '#09523D'
                           : regYears >= 9.0 && mapLayer === 'living_cost'
                             ? '#D95C26'
-                            : '#4E5968'
+                            : '#4A4D55'
                     }
                     fontWeight={700}
                   >
@@ -300,8 +300,8 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
 
       {/* 하단 심플 범례 및 데이터 기준 */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 pt-2">
-        <div className="inline-flex items-center gap-3 rounded-[12px] bg-white/95 border border-[#E5E8EB] px-3.5 py-2 text-[11.5px] text-[#4E5968]">
-          <span className="font-semibold text-[#191F28]">
+        <div className="inline-flex items-center gap-3 rounded-[12px] bg-white/95 border border-[#E6E3DC] px-3.5 py-2 text-[11.5px] text-[#4A4D55]">
+          <span className="font-semibold text-[#141518]">
             {mapLayer === 'living_cost'
               ? '예상 소요기간'
               : mapLayer === 'medical_infra'
@@ -309,7 +309,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
                 : '세제 혜택 점수'}
           </span>
           {mapLayer === 'living_cost' ? (
-            <div className="flex items-center gap-2.5 text-[11px] text-[#6B7684]">
+            <div className="flex items-center gap-2.5 text-[11px] text-[#666970]">
               <span className="inline-flex items-center gap-1">
                 <i className="size-2.5 rounded-[3px] bg-[#9BE4C8] inline-block" /> 6년대 이하
               </span>
@@ -321,7 +321,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
               </span>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 text-[11px] text-[#6B7684]">
+            <div className="flex items-center gap-2.5 text-[11px] text-[#666970]">
               <span className="inline-flex items-center gap-1">
                 <i className="size-2.5 rounded-[3px] bg-[#8CE0C2] inline-block" /> 우수(85+)
               </span>
@@ -332,7 +332,7 @@ export function KoreaCartogramMap({ simulation, updatedQuarter }: KoreaCartogram
           )}
         </div>
 
-        <span className="text-[11.5px] font-medium text-[#6B7684] bg-white/85 rounded-[10px] px-2.5 py-1.5 border border-[#E5E8EB]/80">
+        <span className="text-[11.5px] font-medium text-[#666970] bg-white/85 rounded-[10px] px-2.5 py-1.5 border border-[#E6E3DC]/80">
           통계청 KOSIS 생활물가 · 국토부 실거래 ({updatedQuarter})
         </span>
       </div>

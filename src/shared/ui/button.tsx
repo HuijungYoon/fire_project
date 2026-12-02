@@ -8,15 +8,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-xs hover:bg-emerald-600',
-        destructive: 'bg-destructive text-white shadow-xs hover:bg-destructive/90',
+        default: 'bg-[#0D6E52] text-white shadow-2xs hover:bg-[#0A5841]',
+        destructive: 'bg-destructive text-white shadow-2xs hover:bg-destructive/90',
         outline:
-          'border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 hover:text-slate-900',
-        secondary: 'bg-secondary text-secondary-foreground shadow-2xs hover:bg-slate-200/80',
-        ghost: 'hover:bg-slate-100 hover:text-slate-900',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'border border-[#E6E3DC] bg-white shadow-2xs hover:bg-[#F2EFE9] hover:text-[#141518]',
+        secondary: 'bg-[#F2EFE9] text-[#3D4047] shadow-2xs hover:bg-[#E8E4DC]',
+        ghost: 'hover:bg-[#F2EFE9] hover:text-[#141518]',
+        link: 'text-[#0D6E52] underline-offset-4 hover:underline',
         mintCta:
-          'bg-[#6EE7B7] text-[#064E3B] font-semibold shadow-sm hover:bg-[#34D399] active:scale-[0.99]',
+          'bg-[#0D6E52] text-white font-semibold shadow-xs hover:bg-[#0A5841] active:scale-[0.99]',
       },
       size: {
         default: 'h-9 px-4 py-2',

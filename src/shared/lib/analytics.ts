@@ -3,6 +3,8 @@ export type AnalyticsEventName =
   | 'region_select'
   | 'strategy_change'
   | 'share_simulation'
+  | 'share_report_card_download'
+  | 'share_report_card_native'
   | 'booster_tip_click'
   | 'partner_cta_click'
   | 'csv_download';

@@ -65,16 +65,37 @@ export async function generateMetadata({ searchParams }: HomePageProps): Promise
   const customTitle = `${sim.wealthRank.currentTier.name}(${sim.wealthRank.ageGroupLabel} 상위 ${sim.wealthRank.peerTopPercent}%) · ${sim.selectedRegion.shortName} ${timeText}`;
   const customDesc = `만 ${age}세 기준 목표 달성 시기 ${sim.targetDateLabel} — 내 조건도 5초 만에 계산해보세요.`;
 
+  const ogQuery = new URLSearchParams();
+  ogQuery.set('region', sim.selectedRegion.id);
+  ogQuery.set('hh', hh);
+  ogQuery.set('strat', strat);
+  ogQuery.set('nw', String(Number.isFinite(nw) && nw >= 0 ? nw : DEFAULT_PORTFOLIO_VALUES.currentNetWorth));
+  ogQuery.set(
+    'exp',
+    String(
+      Number.isFinite(exp) && exp >= 1_000_000 ? exp : DEFAULT_PORTFOLIO_VALUES.monthlyTargetExpense
+    )
+  );
+  ogQuery.set(
+    'sav',
+    String(Number.isFinite(sav) && sav >= 0 ? sav : DEFAULT_PORTFOLIO_VALUES.monthlySavings)
+  );
+  ogQuery.set('age', String(Number.isFinite(age) && age >= 19 && age <= 80 ? age : 35));
+  const dynamicOgUrl = `/api/og?${ogQuery.toString()}`;
+
   return {
     title: customTitle,
     description: customDesc,
     openGraph: {
       title: customTitle,
       description: customDesc,
+      images: [{ url: dynamicOgUrl, width: 1200, height: 630, alt: customTitle }],
     },
     twitter: {
+      card: 'summary_large_image',
       title: customTitle,
       description: customDesc,
+      images: [dynamicOgUrl],
     },
   };
 }

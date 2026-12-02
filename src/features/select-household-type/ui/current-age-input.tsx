@@ -30,7 +30,7 @@ export function CurrentAgeInput({ variant = 'header' }: { variant?: 'header' | '
   if (variant === 'panel') {
     return (
       <div className="py-2 flex items-center justify-between gap-2">
-        <label htmlFor="panel-age-input" className="text-[12.5px] font-semibold text-[#191F28]">
+        <label htmlFor="panel-age-input" className="text-[12.5px] font-semibold text-[#141518]">
           현재 나이 (만)
         </label>
 
@@ -38,13 +38,13 @@ export function CurrentAgeInput({ variant = 'header' }: { variant?: 'header' | '
           <button
             type="button"
             onClick={() => setAdvancedField('currentAge', Math.max(19, currentAge - 1))}
-            className="size-7 rounded-[8px] bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[14px] font-bold text-[#333D4B] transition-colors cursor-pointer"
+            className="size-7 rounded-[8px] bg-[#F2EFE9] hover:bg-[#E6E3DC] text-[14px] font-bold text-[#2B2D33] transition-colors cursor-pointer"
             aria-label="나이 1세 감소"
           >
             -
           </button>
 
-          <div className="inline-flex items-center rounded-[8px] border border-[#D1D6DB] focus-within:border-[#009966] bg-white px-2.5 h-7">
+          <div className="inline-flex items-center rounded-[8px] border border-[#D5D1C8] focus-within:border-[#0D6E52] bg-white px-2.5 h-7">
             <input
               id="panel-age-input"
               type="text"
@@ -71,15 +71,15 @@ export function CurrentAgeInput({ variant = 'header' }: { variant?: 'header' | '
                   e.currentTarget.blur();
                 }
               }}
-              className="w-8 text-center text-[16px] sm:text-[13.5px] font-bold text-[#191F28] font-numeric outline-none"
+              className="w-8 text-center text-[16px] sm:text-[13.5px] font-bold text-[#141518] font-numeric outline-none"
             />
-            <span className="text-[12px] font-medium text-[#6B7684] ml-0.5">세</span>
+            <span className="text-[12px] font-medium text-[#666970] ml-0.5">세</span>
           </div>
 
           <button
             type="button"
             onClick={() => setAdvancedField('currentAge', Math.min(80, currentAge + 1))}
-            className="size-7 rounded-[8px] bg-[#F2F4F6] hover:bg-[#E5E8EB] text-[14px] font-bold text-[#333D4B] transition-colors cursor-pointer"
+            className="size-7 rounded-[8px] bg-[#F2EFE9] hover:bg-[#E6E3DC] text-[14px] font-bold text-[#2B2D33] transition-colors cursor-pointer"
             aria-label="나이 1세 증가"
           >
             +
@@ -90,8 +90,8 @@ export function CurrentAgeInput({ variant = 'header' }: { variant?: 'header' | '
   }
 
   return (
-    <div className="h-9 inline-flex items-center gap-1.5 rounded-[10px] border border-[#E5E8EB] bg-white px-2.5 text-[13px] focus-within:border-[#009966] transition-colors">
-      <label htmlFor="header-age-input" className="text-[#6B7684] font-medium cursor-pointer">
+    <div className="h-9 inline-flex items-center gap-1.5 rounded-[10px] border border-[#E6E3DC] bg-white px-2.5 text-[13px] focus-within:border-[#0D6E52] transition-colors">
+      <label htmlFor="header-age-input" className="text-[#666970] font-medium cursor-pointer">
         만
       </label>
       <input
@@ -121,9 +121,9 @@ export function CurrentAgeInput({ variant = 'header' }: { variant?: 'header' | '
           }
         }}
         aria-label="현재 만 나이 입력"
-        className="w-7 text-center text-[16px] sm:text-[13px] font-bold text-[#191F28] font-numeric outline-none bg-transparent"
+        className="w-7 text-center text-[16px] sm:text-[13px] font-bold text-[#141518] font-numeric outline-none bg-transparent"
       />
-      <span className="text-[#4E5968] font-semibold">세</span>
+      <span className="text-[#4A4D55] font-semibold">세</span>
     </div>
   );
 }

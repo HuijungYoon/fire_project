@@ -39,6 +39,15 @@ interface PortfolioStore extends PortfolioValues {
     value: PersonalAssumptions[K]
   ) => void;
   hydrateFromSearchParams: (params: URLSearchParams) => void;
+  applyScenarioPreset: (preset: {
+    selectedRegionId?: RegionId;
+    householdSize?: HouseholdSize;
+    investmentStrategy?: StrategyPresetId;
+    currentNetWorth?: number;
+    monthlyTargetExpense?: number;
+    monthlySavings?: number;
+    currentAge?: number;
+  }) => void;
   resetPortfolio: () => void;
 }
 
@@ -171,6 +180,30 @@ export const usePortfolioStore = create<PortfolioStore>()(
           },
           false,
           'portfolio/hydrateFromSearchParams'
+        ),
+
+      applyScenarioPreset: (preset) =>
+        set(
+          (state) => ({
+            ...(preset.selectedRegionId ? { selectedRegionId: preset.selectedRegionId } : {}),
+            ...(preset.householdSize ? { householdSize: preset.householdSize } : {}),
+            ...(preset.investmentStrategy ? { investmentStrategy: preset.investmentStrategy } : {}),
+            ...(typeof preset.currentNetWorth === 'number'
+              ? { currentNetWorth: preset.currentNetWorth }
+              : {}),
+            ...(typeof preset.monthlyTargetExpense === 'number'
+              ? { monthlyTargetExpense: preset.monthlyTargetExpense }
+              : {}),
+            ...(typeof preset.monthlySavings === 'number'
+              ? { monthlySavings: preset.monthlySavings }
+              : {}),
+            advanced: {
+              ...state.advanced,
+              ...(typeof preset.currentAge === 'number' ? { currentAge: preset.currentAge } : {}),
+            },
+          }),
+          false,
+          'portfolio/applyScenarioPreset'
         ),
 
       resetPortfolio: () =>
