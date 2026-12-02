@@ -47,6 +47,10 @@ export function PortfolioUrlHydrator() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    // 1. 먼저 브라우저 localStorage에 저장된 사용자 조건 복원
+    void usePortfolioStore.persist.rehydrate();
+
+    // 2. 공유 URL 쿼리스트링이 있으면 최우선 적용
     const params = new URLSearchParams(window.location.search);
     if (params.toString().length > 0) {
       hydrateFromSearchParams(params);

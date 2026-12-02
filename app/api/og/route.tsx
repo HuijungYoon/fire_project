@@ -3,6 +3,7 @@ import { calculateFireSimulation } from '@/entities/fire-simulation';
 import {
   DEFAULT_PORTFOLIO_VALUES,
   type HouseholdSize,
+  type ReturnScenarioId,
   type StrategyPresetId,
 } from '@/entities/portfolio';
 import {
@@ -42,11 +43,23 @@ export async function GET(request: Request) {
   const expParam = searchParams.get('exp');
   const savParam = searchParams.get('sav');
   const ageParam = searchParams.get('age');
+  const lifeParam = searchParams.get('life');
+  const rawScen = searchParams.get('scen') ?? DEFAULT_PORTFOLIO_VALUES.advanced.returnScenario;
+  const returnScenario: ReturnScenarioId = [
+    'conservative',
+    'moderate',
+    'optimistic',
+    'strategy',
+  ].includes(rawScen)
+    ? (rawScen as ReturnScenarioId)
+    : DEFAULT_PORTFOLIO_VALUES.advanced.returnScenario;
 
   const nw = nwParam !== null ? Number(nwParam) : DEFAULT_PORTFOLIO_VALUES.currentNetWorth;
   const exp = expParam !== null ? Number(expParam) : DEFAULT_PORTFOLIO_VALUES.monthlyTargetExpense;
   const sav = savParam !== null ? Number(savParam) : DEFAULT_PORTFOLIO_VALUES.monthlySavings;
   const age = ageParam !== null ? Number(ageParam) : DEFAULT_PORTFOLIO_VALUES.advanced.currentAge;
+  const life =
+    lifeParam !== null ? Number(lifeParam) : DEFAULT_PORTFOLIO_VALUES.advanced.targetLifespan;
 
   const sim = calculateFireSimulation(
     {
@@ -64,6 +77,8 @@ export async function GET(request: Request) {
       advanced: {
         ...DEFAULT_PORTFOLIO_VALUES.advanced,
         currentAge: Number.isFinite(age) && age >= 19 && age <= 80 ? age : 35,
+        targetLifespan: Number.isFinite(life) && life >= 75 && life <= 100 ? life : 90,
+        returnScenario,
       },
     },
     REGIONS_DATASET,
@@ -196,7 +211,20 @@ export async function GET(request: Request) {
               borderTop: '2px solid #EFECE6',
             }}
           >
-            <div style={{ display: 'flex', gap: '16px' }}>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <div
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '12px',
+                  background: '#0D6E52',
+                  color: '#FFFFFF',
+                  fontSize: '20px',
+                  fontWeight: 700,
+                }}
+              >
+                은퇴 후 {sim.monteCarlo.retirementDurationYears}년 유지 확률{' '}
+                {sim.monteCarlo.survivalProbability.toFixed(0)}%
+              </div>
               <div
                 style={{
                   padding: '10px 20px',
@@ -207,7 +235,7 @@ export async function GET(request: Request) {
                   fontWeight: 700,
                 }}
               >
-                10년 뒤 예상: {sim.wealthRank.projected10YrTier.name} (상위{' '}
+                10년 뒤: {sim.wealthRank.projected10YrTier.name} (상위{' '}
                 {sim.wealthRank.projected10YrPeerTopPercent}%)
               </div>
             </div>

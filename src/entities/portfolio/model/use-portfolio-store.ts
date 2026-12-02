@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
+import { devtools, persist } from 'zustand/middleware';
 import type { HouseholdSize, RegionId } from '@/entities/region';
 import {
   DEFAULT_CUSTOM_ALLOCATION,
@@ -60,7 +60,8 @@ interface PortfolioStore extends PortfolioValues {
 
 export const usePortfolioStore = create<PortfolioStore>()(
   devtools(
-    (set) => ({
+    persist(
+      (set) => ({
       ...DEFAULT_PORTFOLIO_VALUES,
 
       selectRegion: (selectedRegionId) =>
@@ -241,7 +242,39 @@ export const usePortfolioStore = create<PortfolioStore>()(
           false,
           'portfolio/resetPortfolio'
         ),
-    }),
+      }),
+      {
+        name: 'horizon-fire-portfolio-v1',
+        skipHydration: true,
+        partialize: (state) => ({
+          selectedRegionId: state.selectedRegionId,
+          householdSize: state.householdSize,
+          investmentStrategy: state.investmentStrategy,
+          customAllocation: state.customAllocation,
+          backtestHorizon: state.backtestHorizon,
+          projectionHorizonYears: state.projectionHorizonYears,
+          currentNetWorth: state.currentNetWorth,
+          monthlyTargetExpense: state.monthlyTargetExpense,
+          monthlySavings: state.monthlySavings,
+          advanced: state.advanced,
+        }),
+        merge: (persistedState, currentState) => {
+          const persisted = (persistedState ?? {}) as Partial<PortfolioValues>;
+          return {
+            ...currentState,
+            ...persisted,
+            customAllocation: {
+              ...DEFAULT_CUSTOM_ALLOCATION,
+              ...(persisted.customAllocation ?? {}),
+            },
+            advanced: {
+              ...DEFAULT_PERSONAL_ASSUMPTIONS,
+              ...(persisted.advanced ?? {}),
+            },
+          };
+        },
+      }
+    ),
     { name: 'HorizonPortfolioStore' }
   )
 );

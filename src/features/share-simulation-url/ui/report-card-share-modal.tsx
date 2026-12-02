@@ -206,6 +206,18 @@ export function ReportCardShareModal({
     ctx.font = `600 24px ${FONT_STACK}`;
     ctx.fillText(`${simulation.selectedRegion.name} 기준 예상 은퇴 시점`, left + 36, fireY + 52);
 
+    // 몬테카를로 은퇴 유지 확률 배지 (우측 상단)
+    const survProb = simulation.monteCarlo.survivalProbability;
+    const survText = `${simulation.monteCarlo.retirementDurationYears}년 유지 확률 ${survProb.toFixed(0)}%`;
+    ctx.font = `700 21px ${FONT_STACK}`;
+    const survW = ctx.measureText(survText).width + 32;
+    const survX = left + contentW - 36 - survW;
+    drawRoundedRect(ctx, survX, fireY + 24, survW, 38, 19);
+    ctx.fillStyle = survProb >= 85 ? '#E7F3EE' : survProb >= 70 ? '#FDF3E3' : '#FDECEC';
+    ctx.fill();
+    ctx.fillStyle = survProb >= 85 ? '#09523D' : survProb >= 70 ? '#9A5B13' : '#B42318';
+    ctx.fillText(survText, survX + 16, fireY + 50);
+
     const yearsText =
       simulation.yearsToFire <= 0
         ? '지금 은퇴 가능'
@@ -328,6 +340,8 @@ export function ReportCardShareModal({
     projected10YrPeerTopPercent,
     projected10YrTier.name,
     simulation.householdLabel,
+    simulation.monteCarlo.retirementDurationYears,
+    simulation.monteCarlo.survivalProbability,
     simulation.progressPercent,
     simulation.retirementAge,
     simulation.selectedRegion.name,
