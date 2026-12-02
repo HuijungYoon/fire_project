@@ -6,27 +6,34 @@ import { CurrentAgeInput, HouseholdTypeToggle } from '@/features/select-househol
 import { PortfolioUrlHydrator, ShareSimulationButton } from '@/features/share-simulation-url';
 import { cn } from '@/shared/lib';
 
-const NAV_TABS = [
-  { href: '/', label: '은퇴 시뮬레이션' },
-  { href: '/projection', label: '미래 자산 · IRP/ISA 계산기' },
-  { href: '/backtest', label: '과거 수익률 백테스트' },
-  { href: '/arbitrage', label: '전국 17개 시도 비교' },
-  { href: '/methodology', label: '계산 기준' },
-] as const;
+export type NavModalKey = 'survival' | 'projection' | 'backtest' | 'booster' | 'methodology';
 
-export function TopNavigation() {
+interface TopNavigationProps {
+  onOpenModal?: (modal: NavModalKey) => void;
+}
+
+const NAV_TABS: { href: string; modalKey?: NavModalKey; label: string }[] = [
+  { href: '/', label: '은퇴 시뮬레이션' },
+  { href: '/#survival', modalKey: 'survival', label: '생존확률 · 현금흐름' },
+  { href: '/projection', modalKey: 'projection', label: '미래 자산 · IRP/ISA' },
+  { href: '/backtest', modalKey: 'backtest', label: '과거 백테스트' },
+  { href: '/arbitrage', modalKey: 'booster', label: '17개 시도 비교' },
+  { href: '/methodology', modalKey: 'methodology', label: '계산 기준' },
+];
+
+export function TopNavigation({ onOpenModal }: TopNavigationProps = {}) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 w-full bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E6E3DC] no-print">
+    <header className="sticky top-0 z-30 w-full bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E6E3DC] shrink-0 no-print">
       <PortfolioUrlHydrator />
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 h-[56px] flex items-center justify-between gap-4">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-5 h-[50px] flex items-center justify-between gap-4">
         {/* 좌측 브랜드 워드마크 및 메인 네비게이션 */}
-        <div className="flex items-center gap-7 min-w-0">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+        <div className="flex items-center gap-6 min-w-0">
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <svg
-              width="24"
-              height="24"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -52,23 +59,35 @@ export function TopNavigation() {
                 strokeLinecap="round"
               />
             </svg>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-[15.5px] font-bold tracking-[-0.03em] text-[#141518]">
-                호라이즌 파이어
-              </span>
-            </div>
+            <span className="text-[15px] font-bold tracking-[-0.03em] text-[#141518]">
+              호라이즌 파이어
+            </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 h-[56px]">
+          <nav className="hidden lg:flex items-center gap-0.5 h-[50px]">
             {NAV_TABS.map((tab) => {
               const isActive =
                 tab.href === '/' ? pathname === '/' : pathname.startsWith(tab.href);
+
+              if (onOpenModal && tab.modalKey) {
+                return (
+                  <button
+                    key={tab.label}
+                    type="button"
+                    onClick={() => onOpenModal(tab.modalKey!)}
+                    className="h-8 rounded-lg px-2.5 text-[13px] font-medium text-[#666970] hover:text-[#141518] hover:bg-[#EFECE6]/70 transition-colors cursor-pointer"
+                  >
+                    {tab.label}
+                  </button>
+                );
+              }
+
               return (
                 <Link
                   key={tab.href}
                   href={tab.href}
                   className={cn(
-                    'relative h-full inline-flex items-center px-3 text-[13.5px] transition-colors',
+                    'relative h-full inline-flex items-center px-2.5 text-[13px] transition-colors',
                     isActive
                       ? 'font-semibold text-[#141518]'
                       : 'font-medium text-[#666970] hover:text-[#141518]'
@@ -76,7 +95,7 @@ export function TopNavigation() {
                 >
                   {tab.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#0D6E52] rounded-full" />
+                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] bg-[#0D6E52] rounded-full" />
                   )}
                 </Link>
               );
@@ -93,16 +112,30 @@ export function TopNavigation() {
       </div>
 
       {/* 모바일 네비게이션 */}
-      <div className="flex md:hidden items-center px-4 h-10 border-t border-[#EFECE6] bg-[#FAF9F6] overflow-x-auto no-scrollbar gap-4">
+      <div className="flex lg:hidden items-center px-4 h-9 border-t border-[#EFECE6] bg-[#FAF9F6] overflow-x-auto no-scrollbar gap-3.5">
         {NAV_TABS.map((tab) => {
           const isActive =
             tab.href === '/' ? pathname === '/' : pathname.startsWith(tab.href);
+
+          if (onOpenModal && tab.modalKey) {
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => onOpenModal(tab.modalKey!)}
+                className="text-[12.5px] font-medium text-[#666970] hover:text-[#141518] whitespace-nowrap cursor-pointer"
+              >
+                {tab.label}
+              </button>
+            );
+          }
+
           return (
             <Link
               key={tab.href}
               href={tab.href}
               className={cn(
-                'relative h-full inline-flex items-center text-[13px] whitespace-nowrap',
+                'relative h-full inline-flex items-center text-[12.5px] whitespace-nowrap',
                 isActive ? 'font-semibold text-[#141518]' : 'font-medium text-[#8A8D93]'
               )}
             >

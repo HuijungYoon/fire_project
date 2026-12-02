@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function SystemFooter() {
   return (
-    <footer className="w-full border-t border-[#E6E3DC] bg-[#FAF9F6] py-3 px-4 sm:px-6 text-[11.5px] text-[#8A8D93] shrink-0 no-print">
+    <footer className="w-full border-t border-[#E6E3DC] bg-[#FAF9F6] py-2 px-4 sm:px-5 text-[11px] text-[#8A8D93] shrink-0 no-print">
       <div className="max-w-[1680px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-semibold text-[#3D4047]">호라이즌 파이어 · Horizon FIRE</span>

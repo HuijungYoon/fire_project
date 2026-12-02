@@ -6,13 +6,14 @@ import { toast } from 'sonner';
 import { serializePortfolioToQuery, usePortfolioStore } from '@/entities/portfolio';
 import { trackEvent } from '@/shared/lib';
 
+let hasBootstrappedPortfolio = false;
+
 export function ShareSimulationButton() {
   const handleShare = async () => {
     const state = usePortfolioStore.getState();
     const queryString = serializePortfolioToQuery(state);
-    const shareUrl = `${window.location.origin}${window.location.pathname}?${queryString}`;
+    const shareUrl = `${window.location.origin}/?${queryString}`;
 
-    window.history.replaceState(null, '', `?${queryString}`);
     trackEvent('share_simulation', {
       region: state.selectedRegionId,
       strategy: state.investmentStrategy,
@@ -25,6 +26,7 @@ export function ShareSimulationButton() {
         description: '공유받은 사람도 같은 자산·가구원·지역 조건으로 바로 볼 수 있습니다.',
       });
     } catch {
+      window.history.replaceState(null, '', `?${queryString}`);
       toast.info('주소창에 현재 시뮬레이션 조건이 반영되었습니다.');
     }
   };
@@ -46,14 +48,17 @@ export function PortfolioUrlHydrator() {
   const hydrateFromSearchParams = usePortfolioStore((s) => s.hydrateFromSearchParams);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    // 1. 먼저 브라우저 localStorage에 저장된 사용자 조건 복원
+    if (typeof window === 'undefined' || hasBootstrappedPortfolio) return;
+    hasBootstrappedPortfolio = true;
+
+    // 1. 최초 1회만 localStorage 저장값 복원 (탭 이동 시 최신 수정값이 덮어써지지 않도록 보장)
     void usePortfolioStore.persist.rehydrate();
 
-    // 2. 공유 URL 쿼리스트링이 있으면 최우선 적용
+    // 2. 외부 공유 링크(?nw=... 등)로 진입한 경우 최초 1회 적용 후 URL 쿼리 정리
     const params = new URLSearchParams(window.location.search);
-    if (params.toString().length > 0) {
+    if (params.has('nw') || params.has('region') || params.has('sav') || params.has('exp')) {
       hydrateFromSearchParams(params);
+      window.history.replaceState(null, '', window.location.pathname);
     }
   }, [hydrateFromSearchParams]);
 
